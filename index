@@ -6,76 +6,82 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#0a0e1a">
+    <meta name="theme-color" content="#ffffff">
     <meta name="apple-mobile-web-app-title" content="118 SM Turni">
     <meta name="description" content="Portale Turni 118 San Marino">
+    <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="logo.png">
     <link rel="icon" type="image/png" href="logo.png">
     <title>118 San Marino — Turni 2026</title>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
     <style>
-        * { -webkit-tap-highlight-color: transparent; user-select: none; box-sizing: border-box; outline: none; margin: 0; padding: 0; }
+        * {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            box-sizing: border-box;
+            outline: none;
+            margin: 0; padding: 0;
+        }
 
         :root {
-            --blue-dark: #0a0e1a;
-            --blue-mid: #0f1f3d;
-            --blue-bright: #1a4fd8;
-            --blue-glow: #2563eb;
-            --red: #e01b24;
-            --red-glow: #ff3b47;
-            --green: #00d084;
-            --green-glow: #00ff9d;
-            --white: #f0f4ff;
-            --white-dim: rgba(240,244,255,0.65);
-            --gold: #f5c842;
             --safe-top: env(safe-area-inset-top, 0px);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --white: #ffffff;
+            --off-white: #f4f7ff;
+            --border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-sec: #64748b;
+            --blue: #1d4ed8;
+            --blue-light: #eff6ff;
+            --blue-mid: #2563eb;
+            --green: #059669;
+            --green-light: #ecfdf5;
+            --red: #dc2626;
+            --red-light: #fef2f2;
+            --shadow: 0 4px 24px rgba(15,23,42,0.10);
+            --shadow-lg: 0 8px 40px rgba(15,23,42,0.14);
         }
 
         html, body {
             height: 100%;
             overflow: hidden;
-            background: var(--blue-dark);
+            background: #f0f4ff;
         }
 
         body {
-            font-family: 'Barlow', sans-serif;
-            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
         }
 
-        /* ─── BACKGROUND ─── */
+        /* ── BACKGROUND ── */
         .bg-layer {
             position: fixed; inset: 0; z-index: 0;
             background-image: url('foto1.png');
             background-size: cover;
-            background-position: center;
+            background-position: center top;
             background-repeat: no-repeat;
         }
         .bg-overlay {
             position: fixed; inset: 0; z-index: 1;
             background: linear-gradient(
                 180deg,
-                rgba(10,14,26,0.72) 0%,
-                rgba(10,14,26,0.55) 30%,
-                rgba(10,14,26,0.70) 65%,
-                rgba(10,14,26,0.92) 100%
+                rgba(255,255,255,0.82) 0%,
+                rgba(240,244,255,0.88) 40%,
+                rgba(235,242,255,0.94) 70%,
+                rgba(240,244,255,0.98) 100%
             );
         }
-        .bg-vignette {
-            position: fixed; inset: 0; z-index: 2;
-            background: radial-gradient(ellipse at 50% 0%, rgba(37,99,235,0.18) 0%, transparent 70%);
-        }
 
-        /* ─── SCREENS ─── */
+        /* ── SCREENS ── */
         .screen {
             position: fixed; inset: 0; z-index: 10;
             display: flex; flex-direction: column;
-            padding: calc(var(--safe-top) + 20px) 20px calc(var(--safe-bottom) + 20px);
+            padding: calc(var(--safe-top) + 24px) 20px calc(var(--safe-bottom) + 24px);
             overflow-y: auto;
             opacity: 0; pointer-events: none;
-            transition: opacity 0.4s ease, transform 0.4s ease;
-            transform: translateY(20px);
+            transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.4,0,0.2,1);
+            transform: translateY(18px);
         }
         .screen.active {
             opacity: 1; pointer-events: all;
@@ -83,75 +89,104 @@
         }
         .screen.exit {
             opacity: 0; pointer-events: none;
-            transform: translateY(-20px);
+            transform: translateY(-18px);
         }
+        .screen::-webkit-scrollbar { display: none; }
 
-        /* ─── HEADER BADGE ─── */
+        /* ── TOP BADGE ── */
         .top-badge {
             display: flex; align-items: center; justify-content: center;
-            gap: 10px; margin-bottom: 8px;
+            gap: 8px; margin-bottom: 6px;
         }
         .pulse-dot {
-            width: 10px; height: 10px; border-radius: 50%;
+            width: 8px; height: 8px; border-radius: 50%;
             background: var(--red);
-            box-shadow: 0 0 0 0 rgba(224,27,36,0.6);
-            animation: pulse-red 2s infinite;
+            animation: pulse-r 2s infinite;
         }
-        @keyframes pulse-red {
-            0%   { box-shadow: 0 0 0 0 rgba(224,27,36,0.6); }
-            70%  { box-shadow: 0 0 0 8px rgba(224,27,36,0); }
-            100% { box-shadow: 0 0 0 0 rgba(224,27,36,0); }
+        @keyframes pulse-r {
+            0%   { box-shadow: 0 0 0 0 rgba(220,38,38,0.5); }
+            70%  { box-shadow: 0 0 0 7px rgba(220,38,38,0); }
+            100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
         }
         .badge-text {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 0.72rem; font-weight: 800;
-            letter-spacing: 2px; text-transform: uppercase;
-            color: rgba(240,244,255,0.55);
+            font-size: 0.68rem; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            color: var(--text-sec);
         }
 
-        /* ─── LOGO ─── */
+        /* ── LOGO BLOCK ── */
         .logo-block {
-            text-align: center; margin-bottom: 4px;
+            display: flex; flex-direction: column;
+            align-items: center; margin-bottom: 6px;
         }
-        .logo-main {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(3.5rem, 14vw, 5.5rem);
-            line-height: 0.9;
-            color: var(--white);
-            letter-spacing: 2px;
-            text-shadow: 0 0 40px rgba(37,99,235,0.5), 0 4px 12px rgba(0,0,0,0.5);
+        .logo-img {
+            width: 90px; height: 90px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 14px rgba(29,78,216,0.22));
+        }
+        .logo-title {
+            font-size: 1.5rem; font-weight: 900;
+            color: var(--text-main); letter-spacing: -0.5px;
+            margin-top: 6px; line-height: 1;
         }
         .logo-sub {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 0.9rem; font-weight: 700;
-            letter-spacing: 5px; text-transform: uppercase;
-            color: rgba(240,244,255,0.45);
-            margin-top: 2px;
+            font-size: 0.72rem; font-weight: 600;
+            color: var(--text-sec); letter-spacing: 2px;
+            text-transform: uppercase; margin-top: 3px;
         }
         .logo-year {
-            display: inline-block;
-            background: var(--blue-glow);
-            color: white; font-size: 0.7rem; font-weight: 800;
-            padding: 3px 10px; border-radius: 20px;
-            margin-top: 8px; letter-spacing: 1px;
+            display: inline-block; margin-top: 6px;
+            background: var(--blue-mid); color: white;
+            font-size: 0.65rem; font-weight: 800;
+            padding: 3px 12px; border-radius: 20px;
+            letter-spacing: 1px;
         }
 
-        /* ─── SECTION TITLE ─── */
+        /* ── GREETING BAR ── */
+        .greeting-bar {
+            display: flex; align-items: center; gap: 12px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px; padding: 12px 16px;
+            margin-top: 14px;
+            box-shadow: var(--shadow);
+        }
+        .greeting-avatar {
+            width: 42px; height: 42px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; font-weight: 800; flex-shrink: 0;
+        }
+        .greeting-text { flex: 1; }
+        .greeting-name {
+            font-size: 0.95rem; font-weight: 800;
+            color: var(--text-main); line-height: 1.2;
+        }
+        .greeting-role {
+            font-size: 0.68rem; color: var(--text-sec);
+            font-weight: 500; margin-top: 2px;
+        }
+        .greeting-change {
+            font-size: 0.65rem; color: var(--blue-mid);
+            cursor: pointer; padding: 5px 10px; border-radius: 8px;
+            border: 1px solid #bfdbfe; font-weight: 700;
+            letter-spacing: 0.5px; background: var(--blue-light);
+        }
+        .greeting-change:active { opacity: 0.7; }
+
+        /* ── SECTION TITLE ── */
         .section-title {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 0.75rem; font-weight: 800;
-            letter-spacing: 3px; text-transform: uppercase;
-            color: rgba(240,244,255,0.4);
-            text-align: center; margin: 20px 0 12px;
-            display: flex; align-items: center; gap: 10px;
-            justify-content: center;
+            font-size: 0.68rem; font-weight: 800;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: var(--text-sec); text-align: center;
+            margin: 18px 0 12px;
+            display: flex; align-items: center; gap: 8px;
         }
         .section-title::before, .section-title::after {
             content: ''; flex: 1; height: 1px;
-            background: rgba(240,244,255,0.12);
+            background: var(--border);
         }
 
-        /* ─── BIG CARDS (main screen) ─── */
+        /* ── BIG CARDS ── */
         .cards-grid {
             display: grid; gap: 14px;
             flex: 1; min-height: 0;
@@ -159,861 +194,800 @@
         }
 
         .big-card {
-            border-radius: 20px; overflow: hidden;
+            border-radius: 22px; overflow: hidden;
             cursor: pointer; position: relative;
             display: flex; flex-direction: column;
-            justify-content: flex-end; padding: 22px;
-            border: 1px solid rgba(255,255,255,0.08);
+            justify-content: flex-end;
+            padding: 22px 20px 20px;
+            border: 1px solid rgba(255,255,255,0.8);
             transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.18s ease;
-            min-height: 130px;
+            min-height: 140px;
         }
         .big-card:active { transform: scale(0.97); }
+
         .big-card-drivers {
-            background: linear-gradient(135deg, #0d2a6b 0%, #1a4fd8 60%, #2563eb 100%);
-            box-shadow: 0 8px 32px rgba(26,79,216,0.4), 0 2px 8px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%);
+            box-shadow: 0 8px 32px rgba(29,78,216,0.30), 0 2px 6px rgba(0,0,0,0.08);
         }
         .big-card-nurses {
-            background: linear-gradient(135deg, #0f3d28 0%, #059669 60%, #10b981 100%);
-            box-shadow: 0 8px 32px rgba(5,150,105,0.4), 0 2px 8px rgba(0,0,0,0.3);
-        }
-        .big-card-dispatch {
-            background: linear-gradient(135deg, #3b0f0f 0%, #b91c1c 60%, #ef4444 100%);
-            box-shadow: 0 8px 32px rgba(185,28,28,0.4), 0 2px 8px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #064e3b 0%, #059669 55%, #10b981 100%);
+            box-shadow: 0 8px 32px rgba(5,150,105,0.28), 0 2px 6px rgba(0,0,0,0.08);
         }
 
-        .card-icon-bg {
-            position: absolute; top: -10px; right: -10px;
-            width: 110px; height: 110px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.07);
+        .card-bg-icon {
+            position: absolute; top: -8px; right: -8px;
+            width: 105px; height: 105px; border-radius: 50%;
+            background: rgba(255,255,255,0.08);
             display: flex; align-items: center; justify-content: center;
         }
-        .card-icon-bg .material-icons-round {
-            font-size: 54px; color: rgba(255,255,255,0.22);
+        .card-bg-icon .material-icons-round {
+            font-size: 52px; color: rgba(255,255,255,0.18);
         }
         .card-tag {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 0.65rem; font-weight: 800;
-            letter-spacing: 2px; text-transform: uppercase;
-            color: rgba(255,255,255,0.55);
-            margin-bottom: 4px;
+            font-size: 0.62rem; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            color: rgba(255,255,255,0.6); margin-bottom: 4px;
         }
         .card-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2rem; line-height: 1;
-            color: #ffffff;
-            letter-spacing: 1px;
+            font-size: 1.9rem; font-weight: 900;
+            color: white; line-height: 1; letter-spacing: -0.5px;
         }
-        .card-subtitle {
+        .card-desc {
             font-size: 0.75rem; font-weight: 500;
-            color: rgba(255,255,255,0.65);
-            margin-top: 4px;
+            color: rgba(255,255,255,0.65); margin-top: 5px;
         }
         .card-arrow {
             position: absolute; top: 50%; right: 20px;
             transform: translateY(-50%);
-            width: 36px; height: 36px; border-radius: 50%;
-            background: rgba(255,255,255,0.15);
+            width: 38px; height: 38px; border-radius: 50%;
+            background: rgba(255,255,255,0.18);
             display: flex; align-items: center; justify-content: center;
         }
         .card-arrow .material-icons-round { font-size: 20px; color: white; }
 
-        /* cards-grid-3 when 3 sections */
-        .cards-grid-3 { grid-template-rows: 1fr 1fr 0.7fr; }
+        /* ── BOTTOM HINT ── */
+        .bottom-hint {
+            text-align: center; margin-top: 14px;
+            font-size: 0.7rem; color: var(--text-sec);
+        }
+        .install-link {
+            cursor: pointer; color: var(--blue-mid);
+            font-weight: 600; text-decoration: underline;
+        }
 
-        /* ─── WHO AM I SCREEN ─── */
+        /* ─────────────────────────────────────────────
+           SCREEN: CHI SEI
+        ───────────────────────────────────────────── */
+        .who-header {
+            text-align: center; margin-bottom: 4px;
+        }
         .who-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(2.2rem, 9vw, 3.5rem);
-            text-align: center; line-height: 1;
-            color: var(--white);
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            font-size: 1.8rem; font-weight: 900;
+            color: var(--text-main); letter-spacing: -0.5px;
         }
         .who-sub {
-            text-align: center; font-size: 0.9rem; font-weight: 500;
-            color: var(--white-dim); margin-top: 6px; margin-bottom: 4px;
+            font-size: 0.82rem; font-weight: 500;
+            color: var(--text-sec); margin-top: 5px; line-height: 1.5;
         }
 
-        .category-tabs {
+        /* ── CATEGORY TABS ── */
+        .cat-tabs {
             display: flex; gap: 8px;
-            background: rgba(255,255,255,0.06);
-            border-radius: 14px; padding: 5px;
-            margin: 14px 0 10px;
-            border: 1px solid rgba(255,255,255,0.08);
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px; padding: 5px;
+            margin: 16px 0 12px;
+            box-shadow: var(--shadow);
         }
         .cat-tab {
-            flex: 1; padding: 10px 6px; border-radius: 10px;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 0.78rem; font-weight: 800; letter-spacing: 1px;
+            flex: 1; padding: 10px 6px; border-radius: 12px;
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px;
             text-transform: uppercase; text-align: center;
-            cursor: pointer; color: rgba(240,244,255,0.5);
+            cursor: pointer; color: var(--text-sec);
             transition: all 0.2s ease;
-            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            display: flex; flex-direction: column;
+            align-items: center; gap: 4px;
+            border: 1px solid transparent;
         }
         .cat-tab .material-icons-round { font-size: 18px; }
-        .cat-tab.active-drivers {
-            background: linear-gradient(135deg, #1a4fd8, #2563eb);
-            color: white;
-            box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+        .cat-tab.tab-active-drivers {
+            background: var(--blue-light);
+            color: var(--blue-mid);
+            border-color: #bfdbfe;
+            box-shadow: 0 2px 8px rgba(37,99,235,0.15);
         }
-        .cat-tab.active-nurses {
-            background: linear-gradient(135deg, #059669, #10b981);
-            color: white;
-            box-shadow: 0 4px 12px rgba(16,185,129,0.4);
+        .cat-tab.tab-active-nurses {
+            background: var(--green-light);
+            color: var(--green);
+            border-color: #a7f3d0;
+            box-shadow: 0 2px 8px rgba(5,150,105,0.15);
         }
-        .cat-tab.active-dispatch {
-            background: linear-gradient(135deg, #b91c1c, #ef4444);
-            color: white;
-            box-shadow: 0 4px 12px rgba(239,68,68,0.4);
+        .cat-tab.tab-active-dispatch {
+            background: var(--red-light);
+            color: var(--red);
+            border-color: #fca5a5;
+            box-shadow: 0 2px 8px rgba(220,38,38,0.15);
         }
 
+        /* ── NAMES GRID ── */
         .names-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 9px;
-            max-height: 340px; overflow-y: auto; padding: 2px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 9px; overflow-y: auto; padding: 2px;
+            flex: 1; min-height: 0; max-height: 360px;
         }
-        .names-grid::-webkit-scrollbar { width: 4px; }
-        .names-grid::-webkit-scrollbar-track { background: transparent; }
-        .names-grid::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 2px; }
+        .names-grid::-webkit-scrollbar { width: 3px; }
+        .names-grid::-webkit-scrollbar-thumb {
+            background: var(--border); border-radius: 2px;
+        }
 
         .name-btn {
-            padding: 14px 12px; border-radius: 12px;
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.1);
+            padding: 13px 10px; border-radius: 14px;
+            background: var(--white);
+            border: 1.5px solid var(--border);
             cursor: pointer; text-align: center;
-            transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
-            display: flex; flex-direction: column; align-items: center; gap: 5px;
+            transition: all 0.18s cubic-bezier(0.34,1.56,0.64,1);
+            display: flex; flex-direction: column;
+            align-items: center; gap: 5px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
         }
         .name-btn:active { transform: scale(0.95); }
-        .name-btn .initials {
-            width: 40px; height: 40px; border-radius: 12px;
+
+        .name-initials {
+            width: 38px; height: 38px; border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.2rem; letter-spacing: 1px;
+            font-size: 0.9rem; font-weight: 800;
         }
-        .name-btn .name-label {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 0.85rem; font-weight: 700;
-            letter-spacing: 0.5px; color: var(--white);
+        .name-label {
+            font-size: 0.78rem; font-weight: 700;
+            color: var(--text-main); line-height: 1.2;
         }
-        .name-btn .role-label {
-            font-size: 0.6rem; font-weight: 600; letter-spacing: 0.5px;
-            color: rgba(240,244,255,0.4);
+        .name-role {
+            font-size: 0.58rem; font-weight: 600;
+            color: var(--text-sec); letter-spacing: 0.3px;
         }
-        /* driver style */
-        .cat-drivers .initials { background: rgba(37,99,235,0.25); color: #60a5fa; }
-        .cat-nurses .initials  { background: rgba(16,185,129,0.25); color: #34d399; }
-        .cat-dispatch .initials { background: rgba(239,68,68,0.25); color: #f87171; }
 
-        .name-btn.selected-driver  { background: rgba(37,99,235,0.3); border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.4); }
-        .name-btn.selected-nurse   { background: rgba(16,185,129,0.3); border-color: #10b981; box-shadow: 0 0 0 2px rgba(16,185,129,0.4); }
-        .name-btn.selected-dispatch{ background: rgba(239,68,68,0.3); border-color: #ef4444; box-shadow: 0 0 0 2px rgba(239,68,68,0.4); }
+        /* driver initials */
+        .cat-drivers .name-initials { background: var(--blue-light); color: var(--blue-mid); }
+        .cat-nurses  .name-initials { background: var(--green-light); color: var(--green); }
+        .cat-dispatch .name-initials { background: var(--red-light); color: var(--red); }
 
-        /* ─── CONFIRM BUTTON ─── */
+        /* selected */
+        .sel-driver  { background: var(--blue-light) !important; border-color: var(--blue-mid) !important; box-shadow: 0 0 0 2px rgba(37,99,235,0.25) !important; }
+        .sel-nurse   { background: var(--green-light) !important; border-color: var(--green) !important; box-shadow: 0 0 0 2px rgba(5,150,105,0.25) !important; }
+        .sel-dispatch { background: var(--red-light) !important; border-color: var(--red) !important; box-shadow: 0 0 0 2px rgba(220,38,38,0.25) !important; }
+
+        /* ── CONFIRM BTN ── */
         .btn-confirm {
             width: 100%; padding: 16px; border-radius: 14px; border: none;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 1rem; font-weight: 800; letter-spacing: 2px;
+            font-size: 0.88rem; font-weight: 800; letter-spacing: 1px;
             text-transform: uppercase; cursor: pointer; color: white;
-            display: flex; align-items: center; justify-content: center; gap: 10px;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-            margin-top: 14px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: transform 0.15s, box-shadow 0.15s;
+            margin-top: 12px; flex-shrink: 0;
         }
         .btn-confirm:active { transform: scale(0.97); }
-        .btn-confirm-blue {
-            background: linear-gradient(135deg, #1a4fd8, #2563eb);
-            box-shadow: 0 6px 20px rgba(37,99,235,0.4);
-        }
-        .btn-confirm-green {
-            background: linear-gradient(135deg, #059669, #10b981);
-            box-shadow: 0 6px 20px rgba(16,185,129,0.4);
-        }
-        .btn-confirm-disabled {
-            background: rgba(255,255,255,0.1);
-            color: rgba(255,255,255,0.3);
-            box-shadow: none; pointer-events: none;
-        }
+        .btn-blue  { background: linear-gradient(135deg,#1d4ed8,#2563eb); box-shadow: 0 6px 18px rgba(37,99,235,0.35); }
+        .btn-green { background: linear-gradient(135deg,#059669,#10b981); box-shadow: 0 6px 18px rgba(16,185,129,0.35); }
+        .btn-red   { background: linear-gradient(135deg,#dc2626,#ef4444); box-shadow: 0 6px 18px rgba(239,68,68,0.35); }
+        .btn-disabled { background: var(--border); color: var(--text-sec); box-shadow: none; pointer-events: none; }
 
-        .skip-btn {
+        .skip-link {
             text-align: center; margin-top: 10px;
-            font-size: 0.8rem; color: rgba(240,244,255,0.35);
-            cursor: pointer; padding: 8px;
+            font-size: 0.78rem; color: var(--text-sec);
+            cursor: pointer; padding: 8px; flex-shrink: 0;
         }
-        .skip-btn:active { opacity: 0.7; }
+        .skip-link:active { opacity: 0.6; }
 
-        /* ─── INSTALL MODAL ─── */
+        /* ─────────────────────────────────────────────
+           INSTALL MODAL
+        ───────────────────────────────────────────── */
         #install-modal {
             display: none; position: fixed; inset: 0;
-            z-index: 200; background: rgba(0,0,0,0.8);
-            backdrop-filter: blur(12px);
+            z-index: 200; background: rgba(15,23,42,0.55);
+            backdrop-filter: blur(10px);
             align-items: flex-end; justify-content: center;
             opacity: 0; transition: opacity 0.3s;
         }
         #install-modal.open { opacity: 1; }
+
         .install-sheet {
             width: 100%; max-width: 600px;
-            background: #111827; border-radius: 24px 24px 0 0;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            background: var(--white);
+            border-radius: 28px 28px 0 0;
+            border-top: 1px solid var(--border);
             transform: translateY(100%);
             transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
-            max-height: 90vh; overflow-y: auto;
-            padding-bottom: calc(env(safe-area-inset-bottom) + 20px);
+            max-height: 88vh; overflow-y: auto;
+            padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
+            box-shadow: 0 -8px 40px rgba(15,23,42,0.15);
         }
         #install-modal.open .install-sheet { transform: translateY(0); }
+        .install-sheet::-webkit-scrollbar { display: none; }
 
         .install-handle {
-            width: 40px; height: 4px; border-radius: 2px;
-            background: rgba(255,255,255,0.2);
-            margin: 14px auto 0;
+            width: 36px; height: 4px; border-radius: 2px;
+            background: var(--border); margin: 12px auto 0;
         }
+
         .install-header {
-            padding: 20px 24px 0;
+            padding: 18px 24px 0;
             display: flex; align-items: center; gap: 14px;
         }
         .install-icon {
-            width: 52px; height: 52px; border-radius: 14px;
-            background: linear-gradient(135deg, #1a4fd8, #e01b24);
+            width: 56px; height: 56px; border-radius: 16px;
+            overflow: hidden; flex-shrink: 0;
+            background: #0f172a;
             display: flex; align-items: center; justify-content: center;
-            font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem;
-            color: white; letter-spacing: 1px; flex-shrink: 0;
         }
-        .install-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--white); }
-        .install-sub { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 2px; font-weight: 500; }
+        .install-icon img { width: 100%; height: 100%; object-fit: contain; }
+        .install-hd-text .install-title {
+            font-size: 1.15rem; font-weight: 900;
+            color: var(--text-main); letter-spacing: -0.3px;
+        }
+        .install-hd-text .install-sub {
+            font-size: 0.76rem; color: var(--text-sec);
+            margin-top: 2px; font-weight: 500;
+        }
 
         .install-tabs {
             display: flex; gap: 0; margin: 18px 24px 0;
-            background: rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.08);
+            background: var(--off-white);
+            border: 1px solid var(--border);
+            border-radius: 12px; overflow: hidden;
         }
         .install-tab {
-            flex: 1; padding: 10px 8px; text-align: center;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 0.78rem; font-weight: 800; letter-spacing: 1px;
+            flex: 1; padding: 11px 8px; text-align: center;
+            font-size: 0.76rem; font-weight: 700; letter-spacing: 0.5px;
             text-transform: uppercase; cursor: pointer;
-            color: rgba(255,255,255,0.45);
+            color: var(--text-sec);
             transition: all 0.2s;
             display: flex; align-items: center; justify-content: center; gap: 5px;
+            border: none; background: transparent;
         }
-        .install-tab.active { background: rgba(255,255,255,0.12); color: white; }
         .install-tab .material-icons-round { font-size: 16px; }
+        .install-tab.active {
+            background: var(--white);
+            color: var(--text-main);
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+            margin: 3px; padding: 8px;
+        }
 
-        .install-content { padding: 16px 24px 0; }
+        .install-body { padding: 16px 24px 0; }
         .install-pane { display: none; }
         .install-pane.active { display: block; }
 
         .install-step {
-            display: flex; gap: 14px; margin-bottom: 16px;
-            align-items: flex-start;
+            display: flex; gap: 14px;
+            margin-bottom: 18px; align-items: flex-start;
         }
         .step-num {
-            width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
-            background: rgba(255,255,255,0.1);
+            width: 30px; height: 30px; border-radius: 50%;
+            background: var(--blue-light); color: var(--blue-mid);
             display: flex; align-items: center; justify-content: center;
-            font-family: 'Bebas Neue', sans-serif; font-size: 1rem;
-            color: var(--gold);
+            font-size: 0.82rem; font-weight: 800; flex-shrink: 0;
+            border: 1px solid #bfdbfe;
         }
-        .step-text { flex: 1; }
+        .step-body {}
         .step-title {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 0.9rem; font-weight: 800;
-            color: var(--white); letter-spacing: 0.5px;
+            font-size: 0.88rem; font-weight: 800;
+            color: var(--text-main);
             display: flex; align-items: center; gap: 6px;
         }
-        .step-title .material-icons-round { font-size: 17px; color: var(--gold); }
-        .step-desc { font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 3px; line-height: 1.5; }
-        .step-img-hint {
+        .step-title .material-icons-round { font-size: 16px; color: var(--blue-mid); }
+        .step-desc {
+            font-size: 0.76rem; color: var(--text-sec);
+            margin-top: 3px; line-height: 1.55;
+        }
+        .step-chip {
             display: inline-flex; align-items: center; gap: 4px;
-            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 8px; padding: 3px 8px;
-            font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.8);
-            margin-top: 5px;
+            background: var(--off-white); border: 1px solid var(--border);
+            border-radius: 8px; padding: 4px 10px;
+            font-size: 0.7rem; font-weight: 700;
+            color: var(--text-main); margin-top: 6px;
         }
-        .step-img-hint .material-icons-round { font-size: 14px; }
-
-        .install-android-btn {
-            width: 100%; padding: 15px; border-radius: 12px; border: none;
-            background: linear-gradient(135deg, #1a4fd8, #2563eb);
-            color: white; font-family: 'Barlow Condensed', sans-serif;
-            font-size: 0.95rem; font-weight: 800; letter-spacing: 2px;
-            text-transform: uppercase; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            box-shadow: 0 4px 16px rgba(37,99,235,0.4);
-            transition: transform 0.15s;
-        }
-        .install-android-btn:active { transform: scale(0.97); }
+        .step-chip .material-icons-round { font-size: 13px; color: var(--blue-mid); }
 
         .install-note {
-            margin-top: 12px; padding: 10px 14px;
-            background: rgba(245,200,66,0.1); border: 1px solid rgba(245,200,66,0.25);
-            border-radius: 10px; font-size: 0.75rem;
-            color: rgba(240,244,255,0.65); line-height: 1.5;
+            background: #fefce8; border: 1px solid #fde68a;
+            border-radius: 12px; padding: 12px 14px;
+            font-size: 0.74rem; color: #78350f; line-height: 1.55;
+            margin-top: 4px; margin-bottom: 4px;
         }
-        .install-note b { color: var(--gold); }
+        .install-note b { color: #92400e; }
 
-        .close-install-btn {
-            width: calc(100% - 48px); margin: 16px 24px 0;
-            padding: 14px; border-radius: 12px; border: none;
-            background: rgba(255,255,255,0.08);
-            color: rgba(255,255,255,0.6); font-family: 'Barlow Condensed', sans-serif;
-            font-size: 0.85rem; font-weight: 800; letter-spacing: 1.5px;
-            text-transform: uppercase; cursor: pointer;
+        .install-warning {
+            background: var(--red-light); border: 1px solid #fca5a5;
+            border-radius: 12px; padding: 12px 14px;
+            font-size: 0.74rem; color: #7f1d1d; line-height: 1.55;
+            margin-top: 4px;
+        }
+        .install-warning b { color: #991b1b; }
+
+        .btn-android-install {
+            width: 100%; padding: 14px; border-radius: 12px; border: none;
+            background: linear-gradient(135deg,#1d4ed8,#2563eb);
+            color: white; font-size: 0.88rem; font-weight: 800;
+            letter-spacing: 1px; text-transform: uppercase;
+            cursor: pointer; display: flex; align-items: center;
+            justify-content: center; gap: 8px;
+            box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+            transition: transform 0.15s; margin-bottom: 14px;
+        }
+        .btn-android-install:active { transform: scale(0.97); }
+
+        .divider-h {
+            height: 1px; background: var(--border); margin: 12px 0;
+        }
+
+        .btn-close-install {
+            display: block; width: calc(100% - 48px);
+            margin: 14px 24px 0; padding: 14px;
+            border-radius: 12px; border: 1px solid var(--border);
+            background: var(--off-white); color: var(--text-sec);
+            font-size: 0.82rem; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase;
+            cursor: pointer; text-align: center;
             transition: background 0.2s;
         }
-        .close-install-btn:active { background: rgba(255,255,255,0.14); }
+        .btn-close-install:active { background: var(--border); }
 
-        /* ─── GREETING BANNER ─── */
-        .greeting-bar {
-            display: flex; align-items: center; gap: 10px;
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 14px; padding: 10px 16px;
-            margin-bottom: 12px;
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from { opacity:0; transform:translateY(14px); }
+            to   { opacity:1; transform:translateY(0); }
         }
-        .greeting-avatar {
-            width: 38px; height: 38px; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem;
-            flex-shrink: 0;
-        }
-        .greeting-text { flex: 1; }
-        .greeting-name {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 0.95rem; font-weight: 800; color: var(--white);
-            letter-spacing: 0.5px;
-        }
-        .greeting-role {
-            font-size: 0.68rem; color: rgba(240,244,255,0.45);
-            font-weight: 500; margin-top: 1px;
-        }
-        .greeting-change {
-            font-size: 0.65rem; color: rgba(240,244,255,0.3);
-            cursor: pointer; padding: 4px 8px; border-radius: 6px;
-            border: 1px solid rgba(255,255,255,0.1);
-            font-weight: 600; letter-spacing: 0.5px;
-        }
-        .greeting-change:active { background: rgba(255,255,255,0.08); }
+        .a1 { animation: fadeUp 0.45s 0.05s both; }
+        .a2 { animation: fadeUp 0.45s 0.12s both; }
+        .a3 { animation: fadeUp 0.45s 0.19s both; }
+        .a4 { animation: fadeUp 0.45s 0.26s both; }
+        .a5 { animation: fadeUp 0.45s 0.33s both; }
+        .a6 { animation: fadeUp 0.45s 0.40s both; }
 
-        /* ─── MISC ─── */
-        .spacer { flex: 1; }
-        .bottom-hint {
-            text-align: center; margin-top: 14px;
-            font-size: 0.68rem; color: rgba(240,244,255,0.22);
-            letter-spacing: 0.5px;
+        /* ripple */
+        @keyframes rpl { to { transform:scale(4); opacity:0; } }
+        .rpl {
+            position:absolute; border-radius:50%;
+            transform:scale(0); animation: rpl 0.5s linear;
+            background: rgba(255,255,255,0.25);
+            pointer-events:none;
         }
-
-        .divider-line {
-            height: 1px; background: rgba(255,255,255,0.08);
-            margin: 4px 0 16px;
-        }
-
-        /* Ripple */
-        @keyframes ripple { to { transform: scale(4); opacity: 0; } }
-        .ripple-el {
-            position: absolute; border-radius: 50%;
-            transform: scale(0); animation: ripple 0.5s linear;
-            background: rgba(255,255,255,0.2);
-            pointer-events: none;
-        }
-
-        /* iOS share icon simulation */
-        .ios-share-icon {
-            display: inline-flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            width: 28px; height: 28px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 6px; border: 1px solid rgba(255,255,255,0.25);
-            font-size: 9px; color: white; font-weight: 800;
-            vertical-align: middle; margin: 0 2px;
-        }
-
-        .iphone-step-visual {
-            display: flex; align-items: center; justify-content: center;
-            gap: 8px; margin-top: 6px;
-            padding: 8px 12px; border-radius: 10px;
-            background: rgba(255,255,255,0.05);
-            font-size: 0.72rem; color: rgba(255,255,255,0.6);
-            font-weight: 600; flex-wrap: wrap;
-        }
-        .iphone-step-visual .chip {
-            background: rgba(255,255,255,0.12);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 20px; padding: 4px 10px;
-            font-size: 0.68rem; font-weight: 700;
-            color: rgba(255,255,255,0.8);
-            display: flex; align-items: center; gap: 3px;
-        }
-
-        /* scroll */
-        .screen::-webkit-scrollbar { display: none; }
-        .names-grid::-webkit-scrollbar { width: 3px; }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(16px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        .stagger-1 { animation: fadeInUp 0.5s 0.05s both; }
-        .stagger-2 { animation: fadeInUp 0.5s 0.12s both; }
-        .stagger-3 { animation: fadeInUp 0.5s 0.19s both; }
-        .stagger-4 { animation: fadeInUp 0.5s 0.26s both; }
-        .stagger-5 { animation: fadeInUp 0.5s 0.33s both; }
-        .stagger-6 { animation: fadeInUp 0.5s 0.40s both; }
     </style>
 </head>
 <body>
 
-<!-- BG -->
 <div class="bg-layer"></div>
 <div class="bg-overlay"></div>
-<div class="bg-vignette"></div>
 
-<!-- ═══════════════════════════ SCREEN 1: HOME ═══════════════════════════ -->
+<!-- ═══════════ HOME SCREEN ═══════════ -->
 <div class="screen" id="screen-home">
-    <div class="top-badge stagger-1">
+
+    <div class="top-badge a1">
         <div class="pulse-dot"></div>
         <span class="badge-text">Centrale 118 · San Marino</span>
     </div>
 
-    <div class="logo-block stagger-2">
-        <div class="logo-main">118 SM</div>
+    <div class="logo-block a2">
+        <img src="logo.png" class="logo-img" alt="118 San Marino" onerror="this.style.display='none'">
+        <div class="logo-title">118 San Marino</div>
         <div class="logo-sub">Gestione Turni</div>
-        <div><span class="logo-year">2026</span></div>
+        <span class="logo-year">2026</span>
     </div>
 
     <div id="greeting-container"></div>
 
-    <div class="section-title stagger-3">Seleziona sezione</div>
+    <div class="section-title a3">Seleziona sezione</div>
 
-    <div class="cards-grid stagger-4" id="cards-container">
-        <!-- Injected by JS -->
+    <div class="cards-grid a4" id="cards-container"></div>
+
+    <div class="bottom-hint a5">
+        <span class="install-link" onclick="openInstall()">📲 Installa come app sul telefono</span>
     </div>
 
-    <div class="bottom-hint stagger-5">
-        <span id="install-hint-btn" onclick="openInstall()" style="cursor:pointer; text-decoration:underline; color:rgba(240,244,255,0.3)">
-            📲 Installa come app
-        </span>
-    </div>
 </div>
 
-<!-- ═══════════════════════════ SCREEN 2: CHI SEI ═══════════════════════════ -->
-<div class="screen" id="screen-whoareyou">
-    <div class="top-badge stagger-1">
+<!-- ═══════════ CHI SEI SCREEN ═══════════ -->
+<div class="screen" id="screen-who">
+
+    <div class="top-badge a1">
         <div class="pulse-dot"></div>
         <span class="badge-text">Primo accesso</span>
     </div>
 
-    <div class="logo-block stagger-2">
+    <div class="who-header a2">
         <div class="who-title">Chi sei?</div>
         <div class="who-sub">Seleziona il tuo nome per personalizzare l'app e ricevere notifiche sui tuoi turni.</div>
     </div>
 
-    <div class="category-tabs stagger-3" id="cat-tabs">
-        <div class="cat-tab" data-cat="drivers" onclick="selectCategory('drivers', this)">
+    <div class="cat-tabs a3" id="cat-tabs">
+        <div class="cat-tab" data-cat="drivers" onclick="selectCat('drivers',this)">
             <span class="material-icons-round">drive_eta</span>
             Autisti
         </div>
-        <div class="cat-tab" data-cat="nurses" onclick="selectCategory('nurses', this)">
+        <div class="cat-tab" data-cat="nurses" onclick="selectCat('nurses',this)">
             <span class="material-icons-round">medical_services</span>
             Infermieri
         </div>
-        <div class="cat-tab" data-cat="dispatch" onclick="selectCategory('dispatch', this)">
+        <div class="cat-tab" data-cat="dispatch" onclick="selectCat('dispatch',this)">
             <span class="material-icons-round">radio</span>
             Centrale
         </div>
     </div>
 
-    <div class="names-grid stagger-4" id="names-grid"></div>
+    <div class="names-grid a4" id="names-grid"></div>
 
-    <button class="btn-confirm btn-confirm-disabled stagger-5" id="btn-confirm-who" onclick="confirmIdentity()">
+    <button class="btn-confirm btn-disabled a5" id="btn-confirm" onclick="confirmWho()">
         <span class="material-icons-round">check_circle</span>
-        CONFERMA
+        Seleziona un nome
     </button>
-    <div class="skip-btn stagger-6" onclick="skipIdentity()">Salta per ora →</div>
+    <div class="skip-link a6" onclick="skipWho()">Salta per ora →</div>
+
 </div>
 
-<!-- ═══════════════════════════ INSTALL MODAL ═══════════════════════════ -->
-<div id="install-modal" onclick="handleInstallOverlayClick(event)">
+<!-- ═══════════ INSTALL MODAL ═══════════ -->
+<div id="install-modal" onclick="handleModalBg(event)">
     <div class="install-sheet" onclick="event.stopPropagation()">
         <div class="install-handle"></div>
+
         <div class="install-header">
-            <div class="install-icon">118</div>
-            <div>
+            <div class="install-icon">
+                <img src="logo.png" alt="118" onerror="this.parentElement.style.background='#1d4ed8'">
+            </div>
+            <div class="install-hd-text">
                 <div class="install-title">Installa l'App</div>
-                <div class="install-sub">Aggiungi alla schermata Home del telefono</div>
+                <div class="install-sub">Aggiungi alla schermata Home del tuo telefono</div>
             </div>
         </div>
 
         <div class="install-tabs">
-            <div class="install-tab active" id="tab-android" onclick="switchInstallTab('android')">
+            <div class="install-tab active" id="tab-android" onclick="switchTab('android')">
                 <span class="material-icons-round">android</span> Android
             </div>
-            <div class="install-tab" id="tab-ios" onclick="switchInstallTab('ios')">
+            <div class="install-tab" id="tab-ios" onclick="switchTab('ios')">
                 <span class="material-icons-round">phone_iphone</span> iPhone / iPad
             </div>
         </div>
 
-        <div class="install-content">
+        <div class="install-body">
+
             <!-- ANDROID -->
             <div class="install-pane active" id="pane-android">
-                <div id="android-prompt-section">
-                    <div class="install-step">
+                <div id="android-btn-area">
+                    <div class="install-step" style="margin-top:4px">
                         <div class="step-num">1</div>
-                        <div class="step-text">
+                        <div class="step-body">
                             <div class="step-title">
                                 <span class="material-icons-round">install_mobile</span>
-                                Installazione rapida
+                                Installazione con un tocco
                             </div>
-                            <div class="step-desc">Su Android, Chrome ti offre la possibilità di installare l'app direttamente con un tocco.</div>
+                            <div class="step-desc">Chrome rileva automaticamente che questa è un'app installabile. Tocca il pulsante qui sotto.</div>
                         </div>
                     </div>
-                    <button class="install-android-btn" onclick="doAndroidInstall()">
+                    <button class="btn-android-install" onclick="doInstallAndroid()">
                         <span class="material-icons-round">install_mobile</span>
                         INSTALLA ORA
                     </button>
-                    <div class="divider-line" style="margin-top:16px"></div>
+                    <div class="divider-h"></div>
                     <div class="install-step">
-                        <div class="step-num">⚙</div>
-                        <div class="step-text">
-                            <div class="step-title">In alternativa (menu browser)</div>
-                            <div class="step-desc">Se il tasto non funziona, apri il menu Chrome <strong style="color:white">⋮</strong> e cerca <strong style="color:white">"Aggiungi a schermata Home"</strong> o <strong style="color:white">"Installa app"</strong>.</div>
+                        <div class="step-num" style="background:#fef9c3;color:#854d0e;border-color:#fde68a;">?</div>
+                        <div class="step-body">
+                            <div class="step-title" style="color:var(--text-sec)">Oppure dal menu Chrome</div>
+                            <div class="step-desc">Tocca i tre puntini <b style="color:var(--text-main)">⋮</b> in alto a destra → cerca <b style="color:var(--text-main)">"Aggiungi a schermata Home"</b> o <b style="color:var(--text-main)">"Installa app"</b></div>
                         </div>
                     </div>
                 </div>
                 <div class="install-note">
-                    <b>💡 Consiglio:</b> una volta installata, l'app apparirà nella schermata Home proprio come un'app normale, con la sua icona e senza barra del browser.
+                    <b>💡 Consiglio:</b> una volta installata, l'icona del 118 apparirà nella schermata Home proprio come un'app normale. Nessuna barra del browser, nessuna distrazione.
                 </div>
             </div>
 
-            <!-- iOS / iPHONE -->
+            <!-- iOS -->
             <div class="install-pane" id="pane-ios">
-                <div class="install-step">
+                <div class="install-step" style="margin-top:4px">
                     <div class="step-num">1</div>
-                    <div class="step-text">
+                    <div class="step-body">
                         <div class="step-title">
                             <span class="material-icons-round">ios_share</span>
-                            Tocca il tasto Condividi
+                            Apri in Safari e tocca Condividi
                         </div>
-                        <div class="step-desc">In Safari, tocca l'icona di condivisione nella barra in basso (o in alto su iPad).</div>
-                        <div class="iphone-step-visual">
-                            <span>Barra Safari →</span>
-                            <span class="chip"><span class="material-icons-round" style="font-size:13px">ios_share</span> Condividi</span>
+                        <div class="step-desc">In Safari, tocca l'icona di condivisione nella barra in basso (su iPhone) o in alto (su iPad).</div>
+                        <div class="step-chip">
+                            <span class="material-icons-round">ios_share</span> Pulsante Condividi
                         </div>
                     </div>
                 </div>
+
                 <div class="install-step">
                     <div class="step-num">2</div>
-                    <div class="step-text">
+                    <div class="step-body">
                         <div class="step-title">
                             <span class="material-icons-round">add_box</span>
-                            Scorri e tocca "Aggiungi"
+                            Scorri e tocca "Aggiungi a schermata Home"
                         </div>
-                        <div class="step-desc">Nel menu a comparsa, scorri verso il basso e tocca:</div>
-                        <div class="iphone-step-visual">
-                            <span class="chip"><span class="material-icons-round" style="font-size:13px">add_box</span> Aggiungi a schermata Home</span>
+                        <div class="step-desc">Nel foglio di condivisione, scorri le opzioni verso il basso fino a trovare:</div>
+                        <div class="step-chip">
+                            <span class="material-icons-round">add_box</span> Aggiungi a schermata Home
                         </div>
                     </div>
                 </div>
+
                 <div class="install-step">
                     <div class="step-num">3</div>
-                    <div class="step-text">
+                    <div class="step-body">
                         <div class="step-title">
                             <span class="material-icons-round">drive_file_rename_outline</span>
-                            Conferma il nome
+                            Conferma il nome e tocca AGGIUNGI
                         </div>
-                        <div class="step-desc">Verrà mostrata un'anteprima con il nome dell'app. Puoi modificarlo se vuoi, poi tocca <strong style="color:var(--gold)">AGGIUNGI</strong> in alto a destra.</div>
+                        <div class="step-desc">Verrà mostrata un'anteprima con il nome <b style="color:var(--text-main)">"118 SM Turni"</b>. Puoi modificarlo se preferisci, poi tocca in alto a destra:</div>
+                        <div class="step-chip" style="background:#007aff;color:white;border-color:#007aff;">
+                            Aggiungi
+                        </div>
                     </div>
                 </div>
+
                 <div class="install-step">
-                    <div class="step-num">4</div>
-                    <div class="step-text">
-                        <div class="step-title">
-                            <span class="material-icons-round">home</span>
-                            Fatto!
+                    <div class="step-num" style="background:#dcfce7;color:#15803d;border-color:#86efac;">✓</div>
+                    <div class="step-body">
+                        <div class="step-title" style="color:var(--green)">
+                            <span class="material-icons-round" style="color:var(--green)">home</span>
+                            Fatto! Cerca l'icona nella Home
                         </div>
-                        <div class="step-desc">L'app comparirà nella schermata Home come una vera app nativa, senza barra di Safari.</div>
-                        <div class="iphone-step-visual">
-                            🎉 <span>Cerca "118 SM Turni" nella Home</span>
-                        </div>
+                        <div class="step-desc">L'app apparirà nella schermata Home con l'icona del 118, senza barra Safari. Aprila come qualsiasi altra app.</div>
                     </div>
                 </div>
-                <div class="install-note">
-                    <b>⚠️ Attenzione:</b> questa funzione è disponibile <b>solo su Safari</b>. Se stai usando Chrome o Firefox su iPhone, apri prima la pagina in Safari, poi segui i passaggi sopra.
+
+                <div class="install-warning">
+                    <b>⚠️ Solo su Safari:</b> questa funzione è disponibile <b>esclusivamente su Safari</b>. Se stai usando Chrome o Firefox su iPhone, copia il link, aprilo in Safari e poi segui i passaggi sopra.
                 </div>
             </div>
-        </div>
 
-        <button class="close-install-btn" onclick="closeInstall()">Chiudi</button>
-        <div style="height:10px"></div>
+        </div><!-- /install-body -->
+
+        <button class="btn-close-install" onclick="closeInstall()">Chiudi</button>
+        <div style="height:8px"></div>
     </div>
 </div>
 
 <script>
-// ═══ DATA ═══
+// ═══ DATI ═══
 const DRIVERS = [
-    "BARBIERI", "PAZZAGLIA", "BIANCHI", "SARTI",
-    "GHIOTTI", "BERARDI", "MICHELOTTI", "VOLPINI", "FABBRI"
+    "BARBIERI","PAZZAGLIA","BIANCHI","SARTI",
+    "GHIOTTI","BERARDI","MICHELOTTI","VOLPINI","FABBRI"
 ];
 const NURSES = [
-    // Nomi ricavati dal file infermieri (tipici di reparti ospedalieri RSM)
-    // The HTML files list nurses via Excel but we use common Italian nurse surnames as placeholders
-    // Added generic set matching the style; Mat can adjust
-    "CAPPELLI", "ROSSI", "MORETTI", "FERRARI",
-    "CONTI", "BONFIGLI", "PALMIERI", "GENNARI",
-    "LOMBARDI", "BONELLI", "CECCOLI", "GALLI"
+    "ANGELINI STEFANO","BEDETTI MATTEO","CANTI ANNA HELENA",
+    "CAPICCHIONI LAURA","CASTELLANI GIORGIA","CASADEI MARCO",
+    "CHIARUZZI ELEONORA","GATTI GIAN MARCO","GIANCECCHI DARIO",
+    "GOZI FRANCESCO","LEPRI ANDREA","MACHEROZZI LUCIA",
+    "MINI STEFANIA","MORGANTI FLAVIO","MOSCA MARIA PIA",
+    "MOSCONI MATTEO","PACELLI LUDOVICA","PALUMBO STEFANO",
+    "PODESCHI FEDERICO","SHAROV SAVVA","TIBURZI SARA",
+    "TICCHI FEDERICA","TINI CLELIA"
 ];
 const DISPATCH = ["PC CENTRALE"];
 
 // ═══ STATE ═══
 let deferredPrompt = null;
-let currentUser = null;    // { name, category }
-let selectedName = null;
-let selectedCat  = null;
+let currentUser    = null;
+let selName        = null;
+let selCat         = null;
 
-// ─── PWA prompt ───
 window.addEventListener('beforeinstallprompt', e => {
-    e.preventDefault();
-    deferredPrompt = e;
+    e.preventDefault(); deferredPrompt = e;
 });
 
-// ─── Vibrate helper ───
-function vib(ms = 10) { if (navigator.vibrate) navigator.vibrate(ms); }
+function vib(ms=10){ if(navigator.vibrate) navigator.vibrate(ms); }
 
-// ─── Screen switcher ───
-function showScreen(id) {
+// ─── SCREEN SWITCH ───
+function showScreen(id){
     document.querySelectorAll('.screen').forEach(s => {
-        if (s.id === id) {
+        if(s.id === id){
             s.classList.remove('exit');
             s.classList.add('active');
-        } else if (s.classList.contains('active')) {
+        } else if(s.classList.contains('active')){
             s.classList.add('exit');
-            setTimeout(() => s.classList.remove('active', 'exit'), 420);
+            setTimeout(()=>s.classList.remove('active','exit'),400);
         }
     });
 }
 
 // ─── INIT ───
 window.addEventListener('load', () => {
-    // Load saved user
     const saved = localStorage.getItem('118sm_user');
-    if (saved) {
-        try { currentUser = JSON.parse(saved); } catch(e) {}
-    }
+    if(saved){ try{ currentUser = JSON.parse(saved); }catch(e){} }
 
-    const firstVisit = !localStorage.getItem('118sm_visited');
-    localStorage.setItem('118sm_visited', '1');
+    const first = !localStorage.getItem('118sm_visited');
+    localStorage.setItem('118sm_visited','1');
 
-    buildHomeScreen();
-
-    if (firstVisit || !currentUser) {
-        // Short delay so home loads first then we show install + who-am-i
-        setTimeout(() => {
-            detectAndShowInstall();
-            setTimeout(() => {
-                closeInstall();
-                setTimeout(() => showScreen('screen-whoareyou'), 300);
-            }, currentUser ? 0 : 3000);
-        }, 600);
-    }
-
+    buildHome();
     showScreen('screen-home');
 
-    // Auto-detect iOS vs Android for install tab
-    if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
-        switchInstallTab('ios');
+    if(/iPad|iPhone|iPod/.test(navigator.userAgent)) switchTab('ios');
+
+    if(first || !currentUser){
+        setTimeout(()=>{
+            openInstall();
+            // After install prompt, show who-are-you
+            setTimeout(()=>{
+                closeInstall();
+                setTimeout(()=>showScreen('screen-who'), 350);
+            }, 4000);
+        }, 700);
     }
 });
 
-// ─── BUILD HOME ───
-function buildHomeScreen() {
-    const greetEl = document.getElementById('greeting-container');
-    const cardsEl = document.getElementById('cards-container');
-
-    if (currentUser) {
-        const catColors = {
-            drivers:  { bg: 'rgba(37,99,235,0.25)',  text: '#60a5fa', label: 'Autista Soccorritore' },
-            nurses:   { bg: 'rgba(16,185,129,0.25)', text: '#34d399', label: 'Infermiere/a' },
-            dispatch: { bg: 'rgba(239,68,68,0.25)',  text: '#f87171', label: 'Centrale Operativa' }
+// ─── HOME ───
+function buildHome(){
+    // Greeting
+    const gEl = document.getElementById('greeting-container');
+    if(currentUser){
+        const cfg = {
+            drivers:  { bg:'#eff6ff', color:'#1d4ed8', label:'Autista Soccorritore' },
+            nurses:   { bg:'#ecfdf5', color:'#059669', label:'Infermiere/a' },
+            dispatch: { bg:'#fef2f2', color:'#dc2626', label:'Centrale Operativa' }
         };
-        const cc = catColors[currentUser.category] || catColors.drivers;
-        const initials = currentUser.name.substring(0, 2);
-        greetEl.innerHTML = `
-            <div class="greeting-bar stagger-3">
-                <div class="greeting-avatar" style="background:${cc.bg}; color:${cc.text}; font-family:'Bebas Neue',sans-serif; font-size:1.2rem; letter-spacing:1px;">${initials}</div>
-                <div class="greeting-text">
-                    <div class="greeting-name">${currentUser.name}</div>
-                    <div class="greeting-role">${cc.label}</div>
-                </div>
-                <div class="greeting-change" onclick="changeIdentity()">CAMBIA</div>
-            </div>`;
+        const c = cfg[currentUser.category] || cfg.drivers;
+        const ini = currentUser.name.substring(0,2);
+        gEl.innerHTML = `
+        <div class="greeting-bar a3">
+            <div class="greeting-avatar" style="background:${c.bg};color:${c.color};">${ini}</div>
+            <div class="greeting-text">
+                <div class="greeting-name">${currentUser.name}</div>
+                <div class="greeting-role">${c.label}</div>
+            </div>
+            <div class="greeting-change" onclick="changeWho()">CAMBIA</div>
+        </div>`;
     } else {
-        greetEl.innerHTML = '';
+        gEl.innerHTML = '';
     }
 
-    cardsEl.innerHTML = `
-        <div class="big-card big-card-drivers" onclick="goToSection('drivers')" style="position:relative; overflow:hidden;">
-            <div class="card-icon-bg"><span class="material-icons-round">drive_eta</span></div>
+    // Cards
+    document.getElementById('cards-container').innerHTML = `
+        <div class="big-card big-card-drivers" onclick="goTo('drivers')" style="overflow:hidden">
+            <div class="card-bg-icon"><span class="material-icons-round">drive_eta</span></div>
             <div class="card-tag">🚑 Turni 2026</div>
             <div class="card-title">AUTISTI<br>SOCCORRITORI</div>
-            <div class="card-subtitle">A.S. 26 · San Marino</div>
+            <div class="card-desc">A.S. 26 · San Marino 118</div>
             <div class="card-arrow"><span class="material-icons-round">arrow_forward</span></div>
         </div>
-        <div class="big-card big-card-nurses" onclick="goToSection('nurses')" style="position:relative; overflow:hidden;">
-            <div class="card-icon-bg"><span class="material-icons-round">medical_services</span></div>
+        <div class="big-card big-card-nurses" onclick="goTo('nurses')" style="overflow:hidden">
+            <div class="card-bg-icon"><span class="material-icons-round">medical_services</span></div>
             <div class="card-tag">🏥 Turni 2026</div>
             <div class="card-title">INFERMIERI</div>
-            <div class="card-subtitle">Infermieri 26 · San Marino</div>
+            <div class="card-desc">Infermieri 26 · San Marino 118</div>
             <div class="card-arrow"><span class="material-icons-round">arrow_forward</span></div>
         </div>`;
 }
 
-// ─── GO TO SECTION ───
-function goToSection(cat) {
+function goTo(cat){
     vib(12);
     const urls = {
         drivers: 'https://centrale118rsm-code.github.io/Turni-Autisti-2026-Rsm/',
         nurses:  'https://centrale118rsm-code.github.io/Turni-Infermieri-2026/'
     };
-    const url = urls[cat];
-    if (!url) return;
-
-    // If we know the user, pass their name via localStorage so the target page can pre-set it
-    if (currentUser) {
+    if(currentUser){
         localStorage.setItem('118sm_preselect_name', currentUser.name);
-        localStorage.setItem('118sm_preselect_cat', currentUser.category);
+        localStorage.setItem('118sm_preselect_cat',  currentUser.category);
     }
-
-    // Navigate (same tab for app-like feel)
-    window.location.href = url;
+    window.location.href = urls[cat];
 }
 
-// ─── IDENTITY ───
-function changeIdentity() {
+function changeWho(){
     vib();
-    showScreen('screen-whoareyou');
-    selectedName = null;
-    selectedCat  = null;
+    selName = null; selCat = null;
     renderNames(null);
-    updateConfirmBtn();
+    resetConfirmBtn();
+    showScreen('screen-who');
 }
 
-function skipIdentity() {
+// ─── WHO ARE YOU ───
+function selectCat(cat, el){
     vib();
-    showScreen('screen-home');
-}
-
-function confirmIdentity() {
-    if (!selectedName || !selectedCat) return;
-    vib(15);
-    currentUser = { name: selectedName, category: selectedCat };
-    localStorage.setItem('118sm_user', JSON.stringify(currentUser));
-    buildHomeScreen();
-    showScreen('screen-home');
-}
-
-function selectCategory(cat, el) {
-    vib();
-    selectedCat  = cat;
-    selectedName = null;
-    // Update tabs
-    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active-drivers','active-nurses','active-dispatch'));
-    el.classList.add('active-' + cat);
+    selCat  = cat;
+    selName = null;
+    document.querySelectorAll('.cat-tab').forEach(t =>
+        t.classList.remove('tab-active-drivers','tab-active-nurses','tab-active-dispatch'));
+    el.classList.add('tab-active-' + cat);
     renderNames(cat);
-    updateConfirmBtn();
+    resetConfirmBtn();
 }
 
-function renderNames(cat) {
-    const grid = document.getElementById('names-grid');
-    if (!cat) { grid.innerHTML = ''; return; }
-
-    let list = cat === 'drivers' ? DRIVERS : cat === 'nurses' ? NURSES : DISPATCH;
-    const cls = 'cat-' + cat;
-    grid.innerHTML = list.map(n => `
-        <div class="name-btn ${cls}" data-name="${n}" onclick="selectName('${n}','${cat}',this)">
-            <div class="initials">${n.substring(0,2)}</div>
+function renderNames(cat){
+    const g = document.getElementById('names-grid');
+    if(!cat){ g.innerHTML=''; return; }
+    const list = cat==='drivers' ? DRIVERS : cat==='nurses' ? NURSES : DISPATCH;
+    const roleMap = {
+        drivers:'Autista Soccorr.', nurses:'Infermiere/a', dispatch:'Operatore'
+    };
+    g.innerHTML = list.map(n => {
+        const ini = n.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+        return `<div class="name-btn cat-${cat}" data-name="${n}" onclick="selectName('${n}','${cat}',this)">
+            <div class="name-initials">${ini}</div>
             <div class="name-label">${n}</div>
-            <div class="role-label">${cat === 'drivers' ? 'Autista' : cat === 'nurses' ? 'Infermiere/a' : 'Operatore'}</div>
-        </div>`).join('');
+            <div class="name-role">${roleMap[cat]}</div>
+        </div>`;
+    }).join('');
 }
 
-function selectName(name, cat, el) {
+function selectName(name, cat, el){
     vib();
-    selectedName = name;
-    document.querySelectorAll('.name-btn').forEach(b => b.classList.remove('selected-driver','selected-nurse','selected-dispatch'));
-    const selCls = cat === 'drivers' ? 'selected-driver' : cat === 'nurses' ? 'selected-nurse' : 'selected-dispatch';
-    el.classList.add(selCls);
+    selName = name;
+    document.querySelectorAll('.name-btn').forEach(b =>
+        b.classList.remove('sel-driver','sel-nurse','sel-dispatch'));
+    el.classList.add('sel-' + (cat==='drivers'?'driver': cat==='nurses'?'nurse':'dispatch'));
     updateConfirmBtn();
 }
 
-function updateConfirmBtn() {
-    const btn = document.getElementById('btn-confirm-who');
-    if (selectedName && selectedCat) {
-        btn.classList.remove('btn-confirm-disabled');
-        btn.classList.add(selectedCat === 'nurses' ? 'btn-confirm-green' : 'btn-confirm-blue');
-        btn.textContent = '✓  CONFERMA — ' + selectedName;
-        btn.insertAdjacentHTML('afterbegin', '<span class="material-icons-round" style="font-size:18px;margin-right:6px">check_circle</span>');
-    } else {
-        btn.className = 'btn-confirm btn-confirm-disabled stagger-5';
-        btn.textContent = 'SELEZIONA UN NOME';
-    }
+function updateConfirmBtn(){
+    const btn = document.getElementById('btn-confirm');
+    const clsMap = { drivers:'btn-blue', nurses:'btn-green', dispatch:'btn-red' };
+    btn.className = `btn-confirm ${clsMap[selCat]||'btn-blue'} a5`;
+    btn.innerHTML = `<span class="material-icons-round">check_circle</span> CONFERMA — ${selName}`;
 }
+function resetConfirmBtn(){
+    const btn = document.getElementById('btn-confirm');
+    btn.className = 'btn-confirm btn-disabled a5';
+    btn.innerHTML = `<span class="material-icons-round">check_circle</span> Seleziona un nome`;
+}
+
+function confirmWho(){
+    if(!selName||!selCat) return;
+    vib(15);
+    currentUser = { name: selName, category: selCat };
+    localStorage.setItem('118sm_user', JSON.stringify(currentUser));
+    buildHome();
+    showScreen('screen-home');
+}
+function skipWho(){ vib(); showScreen('screen-home'); }
 
 // ─── INSTALL ───
-function detectAndShowInstall() {
-    // Always show install prompt on first visit
-    openInstall();
-}
-
-function openInstall() {
+function openInstall(){
     vib();
     const m = document.getElementById('install-modal');
     m.style.display = 'flex';
-    setTimeout(() => m.classList.add('open'), 10);
+    setTimeout(()=>m.classList.add('open'), 10);
 }
-
-function closeInstall() {
+function closeInstall(){
     const m = document.getElementById('install-modal');
     m.classList.remove('open');
-    setTimeout(() => m.style.display = 'none', 400);
+    setTimeout(()=>m.style.display='none', 380);
 }
-
-function handleInstallOverlayClick(e) {
-    if (e.target === document.getElementById('install-modal')) closeInstall();
+function handleModalBg(e){
+    if(e.target===document.getElementById('install-modal')) closeInstall();
 }
-
-function switchInstallTab(tab) {
-    ['android','ios'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
-        document.getElementById('pane-' + t).classList.toggle('active', t === tab);
+function switchTab(t){
+    ['android','ios'].forEach(x => {
+        document.getElementById('tab-'+x).classList.toggle('active', x===t);
+        document.getElementById('pane-'+x).classList.toggle('active', x===t);
     });
 }
-
-function doAndroidInstall() {
+function doInstallAndroid(){
     vib(15);
-    if (deferredPrompt) {
+    if(deferredPrompt){
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(() => { deferredPrompt = null; closeInstall(); });
+        deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; closeInstall(); });
     } else {
-        // Fallback: show instruction
-        const sec = document.getElementById('android-prompt-section');
-        sec.innerHTML = `
-            <div class="install-note" style="margin-bottom:12px">
-                <b>Istruzioni manuali:</b><br><br>
-                1. Tocca il menu Chrome <b style="color:white">⋮</b> (tre puntini in alto a destra)<br>
-                2. Scorri e tocca <b style="color:white">"Aggiungi a schermata Home"</b><br>
-                3. Conferma toccando <b style="color:var(--gold)">AGGIUNGI</b>
+        document.getElementById('android-btn-area').innerHTML = `
+            <div class="install-note" style="margin-top:8px">
+                <b>Istruzioni manuali Chrome:</b><br><br>
+                1. Tocca i tre puntini <b>⋮</b> in alto a destra<br>
+                2. Scorri e tocca <b>"Aggiungi a schermata Home"</b><br>
+                3. Tocca <b>AGGIUNGI</b> per confermare
             </div>`;
     }
 }
 
-// ─── RIPPLE on cards ───
-document.addEventListener('click', function(e) {
+// ─── RIPPLE ───
+document.addEventListener('click', e => {
     const card = e.target.closest('.big-card');
-    if (!card) return;
+    if(!card) return;
     const r = document.createElement('span');
-    r.className = 'ripple-el';
+    r.className = 'rpl';
     const rect = card.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height);
-    r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px;`;
+    const sz = Math.max(rect.width, rect.height);
+    r.style.cssText = `width:${sz}px;height:${sz}px;left:${e.clientX-rect.left-sz/2}px;top:${e.clientY-rect.top-sz/2}px;`;
     card.appendChild(r);
-    setTimeout(() => r.remove(), 500);
+    setTimeout(()=>r.remove(), 520);
 });
 </script>
 </body>
